@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jelajah Jambi | Dashboard Provinsi Jambi</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+:root{--bg:#f3f5f2;--card:#fcfcfb;--ink:#14271f;--muted:#5f7068;--line:#e1e7e2;--brand:#0f5c46;--brand-soft:#e4f1ea;--gold:#e9b44c;--a:#2a78d6;--b:#eb6834;--c:#1baf7a;--shadow:0 10px 30px rgba(16,45,34,.07)}
+:root[data-theme=dark]{--bg:#0d1512;--card:#1a1a19;--ink:#eaf2ee;--muted:#9db0a7;--line:#2c3833;--brand:#5cc9a0;--brand-soft:#1d332a;--a:#3987e5;--b:#d95926;--c:#199e70;--shadow:none}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}a{color:var(--brand)}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar-top{max-width:1240px;margin:auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;white-space:nowrap}.logo i{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#f4cd77,#d9972b);color:#113a2d;display:grid;place-items:center;font-style:normal;font-size:19px}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1}nav button{border:0;background:none;padding:9px 13px;border-radius:99px;font-weight:650;font-size:13px;white-space:nowrap;color:var(--muted)}
+nav button:hover{background:var(--brand-soft)}nav button.on{background:#0f5c46;color:#fff}
+#theme{border:1px solid var(--line);background:var(--card);border-radius:99px;width:38px;height:38px;flex:none}
+main{max-width:1240px;margin:auto;padding:22px 20px 60px}.page{display:none}.page.on{display:block;animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero{position:relative;min-height:370px;border-radius:26px;overflow:hidden;display:flex;align-items:flex-end;background:linear-gradient(135deg,#0c3b2e,#17604a);color:#fff}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,30,23,.92),rgba(6,30,23,.55) 55%,rgba(6,30,23,.15))}
+.hero div{position:relative;z-index:1;padding:40px;max-width:680px}.hero h1{font-size:clamp(34px,5.5vw,60px);line-height:1.03;margin:10px 0 14px;letter-spacing:-.02em}.hero p{margin:0 0 20px;color:#dcebe4}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--brand)}.hero .eyebrow{color:#f4cd77}
+.cta{border:0;border-radius:99px;padding:11px 20px;font-weight:750;background:var(--gold);color:#173c30;margin:0 8px 6px 0}.cta.ghost{background:rgba(255,255,255,.16);color:#fff}
+h2{font-size:28px;margin:4px 0 2px;letter-spacing:-.01em}h3{margin:0 0 2px;font-size:17px}.sub{color:var(--muted);margin:0;font-size:13px}.head{margin:30px 0 14px}
+.grid{display:grid;gap:16px;margin-top:16px}.c4{grid-template-columns:repeat(4,1fr)}.c3{grid-template-columns:repeat(3,1fr)}.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);min-width:0}
+.kpi{text-align:left;transition:transform .18s}.kpi:hover{transform:translateY(-4px)}.kpi small{color:var(--muted);font-weight:700;display:block}.kpi strong{display:block;font-size:31px;line-height:1.25;margin-top:6px}.kpi em{font-style:normal;font-size:12px;color:var(--muted)}.kpi svg{display:block;width:100%;height:42px;margin-top:8px}
+svg text{fill:var(--muted);font-size:12px;font-family:inherit}svg .val{fill:var(--ink);font-weight:750}
+.chart svg{width:100%;height:auto;display:block}.hit{cursor:pointer}.hit:hover .mark{filter:brightness(1.18)}
+.rows{margin-top:12px}.row{display:grid;grid-template-columns:110px 1fr 74px;gap:10px;align-items:center;width:100%;border:0;background:none;padding:6px;border-radius:8px;text-align:left;font-size:12.5px}.row:hover{background:var(--brand-soft)}
+.track{height:14px;display:block}.fill{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--a);transition:width .5s}.row b{text-align:right}
+.photo{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#1c6049,#0c3b2e);margin:0;min-height:190px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}.photo:hover img{transform:scale(1.05)}
+.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:36px 14px 11px;background:linear-gradient(transparent,rgba(5,25,19,.92));color:#fff;font-weight:700;font-size:13px}.photo figcaption a{color:#f4cd77;font-weight:500;font-size:11px;display:block}
+.tile{border:1px solid var(--line);background:var(--card);border-radius:16px;overflow:hidden;text-align:left;padding:0;transition:transform .18s}.tile:hover{transform:translateY(-4px)}.tile.on{outline:3px solid var(--gold)}
+.tile .photo{display:block;border-radius:0;min-height:120px}.tile div{padding:10px 13px}.tile b{display:block}.tile span{font-size:12px;color:var(--muted)}
+.spot{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}.spot .photo{min-height:280px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}.stat{background:var(--brand-soft);border-radius:12px;padding:12px}.stat small{display:block;color:var(--muted)}.stat b{font-size:22px}
+.note{border-left:4px solid var(--gold);background:var(--card);border-radius:0 12px 12px 0;padding:13px 16px;margin-top:16px;font-size:13px}
+.src{font-size:12px;color:var(--muted);margin-top:12px}
+.tableWrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin-top:16px}.tabs button,.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;font-weight:700}.tabs button.on{background:#0f5c46;color:#fff;border-color:#0f5c46}
+.picker{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end}.picker label{font-weight:750;font-size:12px}.picker select{width:100%;display:block;margin-top:5px;padding:11px;border-radius:11px;border:2px solid var(--line);background:var(--card)}
+.picker label:first-child select{border-color:var(--a)}.picker label:last-child select{border-color:var(--b)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--a);margin-right:6px}.dot.b{background:var(--b)}
+#tip{position:fixed;display:none;z-index:50;pointer-events:none;background:#10241c;color:#fff;border-radius:9px;padding:7px 11px;font-size:12px;box-shadow:0 8px 20px #0005;white-space:pre-line}
+.time{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px}.time input{flex:1;min-width:180px;accent-color:var(--a)}.time output{font-size:34px;font-weight:800;min-width:90px}
+.play{border:0;background:#0f5c46;color:#fff;border-radius:99px;padding:10px 18px;font-weight:750}
+.donutWrap{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:center}.donut path{cursor:pointer;transition:fill .25s}.chips{display:flex;flex-wrap:wrap;gap:7px}.chips button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:12px}.chips button.on{background:var(--a);border-color:var(--a);color:#fff}
+.waffle{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:12px 0}.waffle i{aspect-ratio:1;border-radius:4px}.key{display:flex;flex-wrap:wrap;gap:16px;font-size:12px}.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.seg button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700;font-size:12px}.seg button.on{background:#0f5c46;color:#fff}
+.tree rect.mark{transition:filter .2s}.tree text{fill:#fff;pointer-events:none}
+.draw{stroke-dasharray:1;animation:draw 1.1s ease}@keyframes draw{from{stroke-dashoffset:1}}
+@media(max-width:920px){.donutWrap{grid-template-columns:minmax(0,1fr)}.c4{grid-template-columns:repeat(2,1fr)}.c3{grid-template-columns:repeat(2,1fr)}.c2,.spot{grid-template-columns:minmax(0,1fr)}.bar-top{flex-wrap:wrap}nav{order:3;flex-basis:100%}#theme{margin-left:auto}}
+@media(max-width:560px){.c3,.picker{grid-template-columns:minmax(0,1fr)}.kpi strong{font-size:23px}.kpi{padding:14px}.hero div{padding:24px}.row{grid-template-columns:92px 1fr 64px}}
+
+.mapWrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;margin-top:8px}.map{width:100%;height:auto;display:block}.map [data-m]{cursor:pointer;transition:filter .15s}.map [data-m]:hover{filter:brightness(1.12)}@media(max-width:920px){.mapWrap{grid-template-columns:minmax(0,1fr)}}
+.ctl{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}.ctl label{font-weight:750;font-size:12px}.ctl select{display:block;margin-top:4px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);min-width:210px}
+.row{grid-template-columns:150px 1fr 90px}.track{position:relative}.stick{position:absolute;left:0;top:6px;height:2px;background:var(--a)}.pin{position:absolute;top:1px;width:12px;height:12px;border-radius:50%;background:var(--a);margin-left:-6px}.row.on{background:var(--brand-soft)}
+@media(max-width:560px){.row{grid-template-columns:100px 1fr 70px}}
+.intro p{margin:0 0 10px}.intro ul{padding-left:18px;margin:8px 0}.intro li{margin-bottom:6px}
+#zplaces{margin:12px 0 4px}.zbox{position:relative;align-self:start;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#zmap svg{cursor:grab;user-select:none}#zmap path{fill:var(--brand-soft);stroke:var(--brand);stroke-width:1;vector-effect:non-scaling-stroke}#zmap path:hover{filter:brightness(1.08)}#zmap path.on{fill:var(--gold)}
+#zmap text{fill:var(--ink);font-weight:750;paint-order:stroke;stroke:var(--card);pointer-events:none}
+.zctl{position:absolute;right:8px;top:8px;display:grid;gap:6px}.zctl button{width:36px;height:36px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:18px}
+#lambang{overflow:hidden}#lambang img{width:36px;height:36px;object-fit:contain}
+#back{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 13px;font-weight:700;font-size:13px;white-space:nowrap}
+#zmap{height:460px;z-index:0}@media(max-width:560px){#zmap{height:360px}}
+#zreset{position:absolute;right:8px;top:8px;z-index:1;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-weight:700;font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="bar-top"><div class="logo"><i id="lambang">J</i><span>Jelajah Jambi</span></div><button id="back" hidden>← Kembali</button><nav id="nav"></nav><button id="theme" aria-label="Ganti mode terang/gelap">◐</button></div></header>
+<main>
+<section class="page" id="p-ringkasan">
+ <div class="hero" id="hero"><div><span class="eyebrow">Dashboard data interaktif</span><h1>Provinsi Jambi<br>dari Kerinci ke pesisir.</h1><p>9 kabupaten dan 2 kota: penduduk, ekonomi, dan kesejahteraan dalam satu layar.</p><button class="cta" data-go="wilayah">Jelajahi wilayah →</button><button class="cta ghost" data-go="bandingkan">Bandingkan dua daerah</button></div></div>
+ <div class="head"><h2>Kenalan dengan Provinsi Jambi</h2></div>
+ <div class="grid c2 intro"><div class="card"><p>Jambi berada di bagian tengah Pulau Sumatra, membentang dari Bukit Barisan di barat sampai pesisir timur. Ibu kotanya Kota Jambi, dan wilayahnya terbagi menjadi 9 kabupaten dan 2 kota. Jambi resmi menjadi provinsi pada 1957.</p><p>Sungai Batanghari, sungai terpanjang di Sumatra, mengalir melintasi provinsi ini dan sejak dulu menjadi jalur kehidupan warganya. Semboyan daerahnya <b>Sepucuk Jambi Sembilan Lurah</b>.</p></div>
+ <div class="card"><h3>Yang khas dari Jambi</h3><ul><li><b>Alam:</b> Gunung Kerinci, gunung api tertinggi di Indonesia (3.805 m), dan Taman Nasional Kerinci Seblat.</li><li><b>Sejarah:</b> kompleks Candi Muaro Jambi, peninggalan Buddha yang sangat luas di tepi Batanghari.</li><li><b>Hasil bumi:</b> kelapa sawit, karet, kopi, teh Kayu Aro, dan kayu manis Kerinci.</li></ul></div></div>
+ <div class="grid c4" id="facts"></div>
+ <div class="card grid"><h3>Peta Jambi</h3><p class="sub">Geser dan perbesar untuk melihat Jambi beserta daerah di sekitarnya. Klik kabupaten atau kota untuk mengenalnya.</p>
+  <div class="chips" id="zplaces"></div>
+  <div class="mapWrap"><div class="zbox"><div id="zmap"></div><button id="zreset">Kembali ke Jambi</button></div><div id="zinfo" aria-live="polite"></div></div>
+  <p class="src">Batas kabupaten/kota disederhanakan dari GADM (untuk penggunaan nonkomersial). Bukan acuan batas resmi. Peta latar perlu internet.</p></div>
+</section>
+<section class="page" id="p-wilayah">
+ <span class="eyebrow">11 kabupaten/kota</span><h2>Jelajahi setiap daerah</h2><p class="sub">Pilih ukuran untuk mengurutkan, lalu klik nama atau foto.</p>
+ <div class="card grid" id="spot"></div>
+ <div class="card grid"><div class="ctl"><label>Urutkan menurut<select id="metric"></select></label></div><div class="rows" id="rank"></div></div>
+ <div class="grid c4" id="tiles"></div>
+</section>
+<section class="page" id="p-penduduk">
+ <h2>Pertumbuhan penduduk Jambi</h2><p class="sub">Dari 1.006.084 jiwa pada 1971 menjadi sekitar 3,77 juta pada 2025.</p>
+ <div class="card grid"><h3>Seluruh provinsi, 1971–2025</h3><p class="sub">Juta jiwa</p><div class="chart" id="popProv"></div></div>
+ <div class="card grid"><h3>Per kabupaten/kota</h3><div class="ctl"><label>Daerah<select id="popReg"></select></label></div><p class="sub">Ribu jiwa, 2010, 2020, dan 2025</p><div class="chart" id="popLine"></div></div>
+ <p class="src">Sumber: angka BPS seperti dikutip <a href="https://en.wikipedia.org/wiki/Jambi" target="_blank" rel="noopener">Wikipedia: Jambi</a>. 1995, 2005, dan 2015 adalah survei antarsensus; 2025 adalah perkiraan pertengahan tahun.</p>
+</section>
+<section class="page" id="p-sebaran">
+ <span class="eyebrow">Hubungan antar-indikator</span><h2>Diagram sebar 11 daerah</h2><p class="sub">Tiap gelembung satu daerah; makin besar, makin banyak penduduknya.</p>
+ <div class="card grid"><div class="ctl"><label>Sumbu mendatar<select id="sx"></select></label><label>Sumbu tegak<select id="sy"></select></label></div><div class="chart" id="scatter"></div><p class="src">Garis putus-putus = nilai tengah (median). Pola yang terlihat tidak membuktikan sebab-akibat.</p></div>
+</section>
+<section class="page" id="p-tren">
+ <span class="eyebrow">2021–2025</span><h2>Tren tingkat provinsi</h2><p class="sub">Sumbu grafik garis tidak selalu mulai dari nol.</p>
+ <div class="grid c2"><div class="card"><h3>IPM</h3><div class="chart" data-line="ipm"></div></div><div class="card"><h3>Kemiskinan (%)</h3><p class="sub">Posisi Maret</p><div class="chart" data-line="miskin"></div></div><div class="card"><h3>Pengangguran terbuka (%)</h3><p class="sub">Posisi Agustus</p><div class="chart" data-line="tpt"></div></div><div class="card"><h3>Pertumbuhan ekonomi riil (%)</h3><div class="chart" data-line="grow"></div></div></div>
+ <div class="card grid"><h3>PDRB harga berlaku</h3><p class="sub">Triliun rupiah</p><div class="chart" data-line="pdrb" data-area="1"></div></div>
+</section>
+<section class="page" id="p-bandingkan">
+ <span class="eyebrow">Perbandingan</span><h2>Adu dua daerah</h2><p class="sub">Grafik jaring menunjukkan nilai tiap daerah sebagai persentase dari nilai tertinggi di provinsi.</p>
+ <div class="card grid"><div class="picker"><label><span class="dot"></span>Daerah A<select id="ka"></select></label><button class="chip" id="swap" aria-label="Tukar">⇄</button><label><span class="dot b"></span>Daerah B<select id="kb"></select></label></div></div>
+ <div class="grid c2"><div class="card"><h3>Grafik jaring</h3><p class="sub">Lebih keluar = angka lebih besar, belum tentu lebih baik</p><div class="chart" id="radar"></div></div><div class="card"><h3>Angka 2025</h3><div class="tableWrap" id="cmp"></div></div></div>
+ <div class="grid c2" id="vs"></div>
+</section>
+<section class="page" id="p-tentang">
+ <span class="eyebrow">Tentang</span><h2>Sumber dan catatan</h2><p class="sub">Prototipe independen, bukan publikasi resmi.</p>
+ <div class="card grid"><ul>
+  <li><a href="https://dinkes.jambiprov.go.id/file/informasi_publik/UFJPRklMIEtFU0VIQVRBTiBQUk9WSU5TSSBKQU1CSSBUQUhVTiAyMDI1LnBkZgMTc5MzI0NjYyNA_Wkt1793246624_XtLnBkZg.pdf" target="_blank" rel="noopener">Profil Kesehatan Provinsi Jambi 2025</a> (mengutip BPS): penduduk, IPM, kemiskinan, pengangguran</li>
+  <li><a href="https://jambi.bps.go.id/" target="_blank" rel="noopener">BPS Provinsi Jambi</a>: luas wilayah dan indikator</li>
+  <li><a href="https://jambiprima.com/read/2026/02/06/20473/ekonomi-jambi-2025-tumbuh-493-persen-pertanian-tetap-dominan/" target="_blank" rel="noopener">Jambi Prima</a>, <a href="https://jambi.antaranews.com/berita/643126/tantangan-dan-peluang-pertumbuhan-ekonomi-ke-depan-provinsi-jambi" target="_blank" rel="noopener">Antara</a>, <a href="https://databoks.katadata.co.id/en/economics-macro/statistics/94fabe536f6f663/jambis-economy-grew-by-366-in-2021" target="_blank" rel="noopener">Databoks</a>: PDRB</li>
+  <li><a href="https://gadm.org/" target="_blank" rel="noopener">GADM</a>: batas kabupaten/kota</li>
+  <li>Peta latar: Esri World Street Map</li>
+  <li><a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>: foto (lisensi di halaman tiap foto)</li></ul></div>
+ <div class="note">Kemiskinan memakai posisi Maret, pengangguran posisi Agustus. PDRB 2021 berasal dari rilis awal dan bisa sudah direvisi. Cocokkan dengan publikasi BPS sebelum dikutip resmi.</div>
+</section>
+</main><div id="tip"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=(v,d=0)=>v.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const F=[["Kota Jambi","Kota Jambi",642264,169.89,82.32,7.69,7.08,"Jembatan Gentala Arasy - Kota Jambi, JA (12 Agustus 2023).jpg","Jembatan Gentala Arasy"],
+["Muaro Jambi","Sengeti",430246,5159.62,73.87,4.32,5.02,"Candi Muaro Jambi di siang hari.jpg","Candi Muaro Jambi"],
+["Bungo","Muara Bungo",386114,4760.83,75.15,5.17,4.33,"Jalan Raden Mattaher - Muara Bungo, JA (23 June 2020).jpg","Muara Bungo"],
+["Merangin","Bangko",378357,7540.12,73.41,8.07,3.90,"Arung Jeram Merangin.jpg","Arung jeram Sungai Merangin"],
+["Tebo","Muara Tebo",359638,6103.74,73.41,5.97,2.21,"Jalan Nasional 25 (Jalan Lintas Muara Tembesi - Muara Bungo) - Muara Tebo, Tebo Tengah, Tebo, JA (22 June 2020).jpg","Muara Tebo"],
+["Tanjab Barat","Kuala Tungkal",339625,5544.57,73.00,9.67,3.12,"Sungai Parit V Kuala Tungkal 01.jpg","Sungai di Kuala Tungkal"],
+["Batang Hari","Muara Bulian",320281,5453.69,73.94,8.27,4.21,"Pasar Keramat Tinggi - Muara Bulian, Batanghari, JA.jpg","Pasar Keramat Tinggi"],
+["Sarolangun","Sarolangun",310679,5935.89,74.72,8.74,4.68,"Lapangan Sriwijaya Sarolangun.jpg","Lapangan Sriwijaya"],
+["Kerinci","Siulak",258208,3445.20,75.10,7.48,2.39,"Gunung kerinci - Jambi.jpg","Gunung Kerinci"],
+["Tanjab Timur","Muara Sabak",241154,4544.58,71.28,9.96,2.00,"Tongkang melewati Jembatan Muara Sabak.jpg","Jembatan Muara Sabak"],
+["Sungai Penuh","Sungai Penuh",101916,364.92,78.89,3.23,4.09,"Danau Kerinci dari Bukit Kayangan.jpg","Danau Kerinci dari Bukit Kayangan"]];
+const R=F.map(([name,capital,pop,area,ipm,miskin,tpt,file,place])=>({name,capital,pop,area,dens:pop/area,ipm,miskin,tpt,file,place}));
+const TOTAL=R.reduce((s,r)=>s+r.pop,0);
+const M={pop:['Jumlah penduduk',0,' jiwa'],dens:['Kepadatan',0,' /km²'],ipm:['IPM',2,''],miskin:['Kemiskinan',2,'%'],tpt:['Pengangguran',2,'%']};
+const show=(r,k)=>fmt(r[k],M[k][1])+M[k][2];
+const ind={ipm:{name:'IPM',v:[72.62,73.11,73.73,74.36,75.13],d:2,suf:''},miskin:{name:'Kemiskinan',v:[8.09,7.62,7.58,7.10,7.19],d:2,suf:'%'},tpt:{name:'Pengangguran',v:[5.09,4.59,4.53,4.48,4.26],d:2,suf:'%'},pdrb:{name:'PDRB',v:[233.73,276.32,293.73,322.98,349.66],d:2,suf:' T'},grow:{name:'Pertumbuhan',v:[3.66,5.12,4.67,4.50,4.93],d:2,suf:'%'}};
+const YEARS=[2021,2022,2023,2024,2025];
+const url=(f,w)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width='+w;
+const img=(f,a,w)=>`<img loading="lazy" src="${url(f,w)}" alt="${a}" onerror="this.remove()">`;
+const figure=(r,w)=>`<figure class="photo">${img(r.file,r.place,w)}<figcaption>${r.place}<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(r.file.replace(/ /g,'_'))}" target="_blank" rel="noopener">Sumber foto & lisensi ↗</a></figcaption></figure>`;
+const narrow=()=>innerWidth<560;
+const by=n=>R.find(r=>r.name===n);
+const median=a=>[...a].sort((x,y)=>x-y)[a.length>>1];
+
+function lines(x,area){const W=narrow()?340:area?900:520,v=x.v,mn=Math.min(...v),mx=Math.max(...v),pad=(mx-mn)*.25,lo=area?0:mn-pad,hi=mx+pad,X=i=>34+i*(W-68)/4,Y=n=>212-(n-lo)/(hi-lo)*185,p=v.map((n,i)=>X(i)+','+Y(n)).join(' ');
+ return `<svg viewBox="0 0 ${W} 250" role="img" aria-label="${x.name} 2021 sampai 2025"><line x1="0" x2="${W}" y1="212" y2="212" stroke="var(--line)"/>${area?`<polygon points="34,212 ${p} ${W-34},212" fill="var(--a)" opacity=".16"/>`:''}<polyline class="draw" pathLength="1" points="${p}" fill="none" stroke="var(--a)" stroke-width="3"/>`+v.map((n,i)=>`<g data-tip="${YEARS[i]}: ${fmt(n,x.d)}${x.suf}"><circle cx="${X(i)}" cy="${Y(n)}" r="6" fill="var(--a)" stroke="var(--card)" stroke-width="2"/><rect x="${X(i)-30}" y="0" width="60" height="250" fill="transparent"/></g><text class="val" text-anchor="middle" x="${X(i)}" y="${Y(n)-12}">${fmt(n,x.d)}</text><text text-anchor="middle" x="${X(i)}" y="236">${YEARS[i]}</text>`).join('')+'</svg>'}
+
+const pages=[['ringkasan','Ringkasan'],['wilayah','Wilayah'],['penduduk','Penduduk'],['sebaran','Diagram Sebar'],['tren','Tren'],['bandingkan','Bandingkan'],['tentang','Tentang']];
+$('#nav').innerHTML=pages.map(([i,n])=>`<button data-go="${i}">${n}</button>`).join('');
+const riwayat=[];let kini=null;
+function go(id,mundur){if(!mundur&&kini&&kini!==id)riwayat.push(kini);kini=id;$('#back').hidden=!riwayat.length;$$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));scrollTo(0,0);if(id==='tren')$$('[data-line]').forEach(e=>e.innerHTML=lines(ind[e.dataset.line],e.dataset.area));if(id==='ringkasan'&&window.L)setTimeout(()=>typeof zmap!=='undefined'&&zmap&&zmap.invalidateSize())}
+$('#back').onclick=()=>riwayat.length&&go(riwayat.pop(),true);
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);const k=e.target.closest('[data-reg]');if(k){select(k.dataset.reg);go('wilayah')}});
+$('#theme').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'':'dark'};
+const tip=$('#tip');function tipAt(e){const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}tip.textContent=t.dataset.tip;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-10)+'px'}
+addEventListener('pointermove',tipAt);addEventListener('pointerdown',tipAt);addEventListener('scroll',()=>tip.style.display='none');
+$('#hero').insertAdjacentHTML('afterbegin',img('Gunung kerinci - Jambi.jpg','',1600));
+
+/* wilayah */
+const opts=Object.entries(M).map(([k,m])=>`<option value="${k}">${m[0]}</option>`).join('');
+$('#metric').innerHTML=opts;let cur=R[0].name;
+function rank(){const k=$('#metric').value,l=[...R].sort((a,b)=>b[k]-a[k]),mx=l[0][k];
+ $('#rank').innerHTML=l.map(r=>`<button class="row ${r.name===cur?'on':''}" data-reg="${r.name}" data-tip="${r.name}: ${show(r,k)}"><span>${r.name}</span><span class="track"><span class="stick" style="width:${r[k]/mx*98}%"></span><span class="pin" style="left:${r[k]/mx*98}%"></span></span><b>${fmt(r[k],M[k][1])}</b></button>`).join('')}
+$('#metric').onchange=rank;
+$('#tiles').innerHTML=R.map(r=>`<button class="tile" data-reg="${r.name}"><span class="photo">${img(r.file,r.place,500)}</span><div><b>${r.name}</b><span>${r.capital} · ${fmt(r.pop)} jiwa</span></div></button>`).join('');
+function select(n){cur=n;const r=by(n);$$('.tile').forEach(t=>t.classList.toggle('on',t.dataset.reg===n));
+ $('#spot').innerHTML=`<div class="spot">${figure(r,900)}<div><span class="eyebrow">Ibu kota: ${r.capital}</span><h2>${n}</h2><div class="stats">${Object.keys(M).map(k=>`<div class="stat"><small>${M[k][0]}</small><b>${show(r,k)}</b><small>peringkat ${[...R].sort((a,b)=>b[k]-a[k]).indexOf(r)+1} dari 11 (terbesar = 1)</small></div>`).join('')}</div><button class="cta" id="toCmp">Bandingkan daerah ini →</button></div></div>`;
+ $('#toCmp').onclick=()=>{$('#ka').value=n;if($('#kb').value===n)$('#kb').value=R[n===R[0].name?1:0].name;versus();go('bandingkan')};rank()}
+
+/* peta kenali Jambi */
+$('#facts').innerHTML=[['Ibu kota','Kota Jambi'],['Luas wilayah','± '+fmt(R.reduce((a,r)=>a+r.area,0))+' km²'],['Penduduk 2025',fmt(TOTAL)+' jiwa'],['Wilayah','9 kabupaten, 2 kota']].map(([a,b])=>`<div class="stat"><small>${a}</small><b>${b}</b></div>`).join('');
+const GEO={"type":"FeatureCollection","features":[{"type":"Feature","properties":{"n":"Batang Hari"},"geometry":{"type":"Polygon","coordinates":[[[103.443,-2.065],[103.375,-2.056],[103.37,-2.002],[103.333,-2.002],[103.335,-1.965],[103.314,-1.965],[103.315,-1.868],[103.396,-1.869],[103.4,-1.826],[103.429,-1.813],[103.396,-1.758],[103.416,-1.65],[103.386,-1.641],[103.414,-1.632],[103.418,-1.608],[103.456,-1.588],[103.448,-1.568],[103.466,-1.529],[103.452,-1.49],[103.469,-1.473],[103.432,-1.467],[103.384,-1.481],[103.354,-1.443],[103.339,-1.372],[103.296,-1.35],[103.258,-1.356],[103.258,-1.409],[103.205,-1.355],[103.167,-1.386],[103.146,-1.368],[103.118,-1.4],[103.06,-1.388],[103.071,-1.404],[103.039,-1.452],[102.961,-1.42],[102.893,-1.37],[102.824,-1.396],[102.805,-1.581],[102.744,-1.689],[102.707,-1.704],[102.714,-1.718],[102.696,-1.724],[102.662,-1.816],[102.585,-1.882],[102.521,-1.857],[102.508,-1.871],[102.517,-1.916],[102.6,-1.911],[102.712,-1.96],[102.817,-1.95],[102.811,-1.993],[102.858,-2.009],[102.946,-1.983],[102.979,-1.943],[103.051,-1.937],[103.123,-1.958],[103.195,-1.938],[103.161,-1.981],[103.16,-2.017],[103.211,-2.081],[103.222,-2.142],[103.259,-2.134],[103.261,-2.156],[103.292,-2.175],[103.297,-2.206],[103.393,-2.296],[103.41,-2.334],[103.447,-2.356],[103.466,-2.252],[103.443,-2.065]]]}},{"type":"Feature","properties":{"n":"Bungo"},"geometry":{"type":"Polygon","coordinates":[[[102.489,-1.646],[102.468,-1.565],[102.314,-1.569],[102.323,-1.503],[102.296,-1.458],[102.255,-1.478],[102.212,-1.475],[102.187,-1.45],[102.153,-1.46],[102.077,-1.395],[101.901,-1.353],[101.872,-1.305],[101.905,-1.259],[101.962,-1.252],[101.972,-1.215],[101.953,-1.215],[101.945,-1.197],[101.972,-1.155],[101.967,-1.139],[101.94,-1.146],[101.949,-1.134],[101.935,-1.128],[101.915,-1.14],[101.891,-1.122],[101.892,-1.137],[101.814,-1.221],[101.722,-1.241],[101.695,-1.291],[101.725,-1.362],[101.697,-1.394],[101.724,-1.439],[101.671,-1.508],[101.549,-1.596],[101.502,-1.679],[101.481,-1.674],[101.437,-1.695],[101.631,-1.891],[101.661,-1.875],[101.731,-1.876],[101.781,-1.836],[101.827,-1.821],[101.885,-1.848],[101.919,-1.836],[101.978,-1.875],[101.995,-1.91],[102.029,-1.907],[102.071,-1.872],[102.114,-1.878],[102.143,-1.835],[102.135,-1.792],[102.216,-1.784],[102.243,-1.746],[102.345,-1.679],[102.363,-1.677],[102.399,-1.715],[102.444,-1.698],[102.52,-1.646],[102.489,-1.646]]]}},{"type":"Feature","properties":{"n":"Kota Jambi"},"geometry":{"type":"Polygon","coordinates":[[[103.569,-1.665],[103.621,-1.695],[103.631,-1.676],[103.608,-1.66],[103.652,-1.657],[103.67,-1.64],[103.681,-1.617],[103.655,-1.608],[103.653,-1.552],[103.604,-1.546],[103.566,-1.574],[103.548,-1.568],[103.526,-1.676],[103.559,-1.68],[103.569,-1.665]]]}},{"type":"Feature","properties":{"n":"Kerinci"},"geometry":{"type":"Polygon","coordinates":[[[101.207,-2.009],[101.241,-2.065],[101.29,-2.027],[101.427,-2.026],[101.457,-2.089],[101.409,-2.118],[101.408,-2.171],[101.368,-2.175],[101.37,-2.191],[101.282,-2.25],[101.285,-2.277],[101.558,-2.45],[101.55,-2.352],[101.595,-2.361],[101.598,-2.337],[101.617,-2.332],[101.639,-2.351],[101.696,-2.346],[101.743,-2.29],[101.775,-2.205],[101.812,-2.178],[101.829,-2.19],[101.837,-2.182],[101.789,-2.139],[101.787,-2.109],[101.721,-2.025],[101.719,-1.998],[101.656,-1.955],[101.638,-1.897],[101.415,-1.673],[101.397,-1.69],[101.267,-1.696],[101.232,-1.724],[101.199,-1.714],[101.19,-1.678],[101.169,-1.711],[101.132,-1.685],[101.129,-1.764],[101.179,-1.861],[101.164,-1.894],[101.142,-1.902],[101.142,-1.924],[101.206,-1.981],[101.207,-2.009]]]}},{"type":"Feature","properties":{"n":"Merangin"},"geometry":{"type":"Polygon","coordinates":[[[101.974,-2.724],[102.035,-2.759],[102.075,-2.766],[102.088,-2.69],[102.063,-2.623],[102.104,-2.602],[102.094,-2.565],[102.156,-2.509],[102.123,-2.416],[102.222,-2.397],[102.292,-2.351],[102.301,-2.386],[102.352,-2.379],[102.404,-2.314],[102.424,-2.247],[102.461,-2.196],[102.575,-2.202],[102.631,-2.148],[102.615,-2.102],[102.578,-2.1],[102.488,-2.011],[102.466,-1.945],[102.46,-1.8],[102.514,-1.715],[102.497,-1.687],[102.508,-1.695],[102.523,-1.677],[102.521,-1.646],[102.407,-1.715],[102.363,-1.677],[102.345,-1.679],[102.243,-1.746],[102.216,-1.784],[102.135,-1.792],[102.143,-1.835],[102.114,-1.878],[102.071,-1.872],[102.034,-1.907],[101.995,-1.91],[101.978,-1.875],[101.919,-1.836],[101.885,-1.848],[101.827,-1.821],[101.781,-1.836],[101.731,-1.876],[101.661,-1.875],[101.631,-1.891],[101.656,-1.955],[101.719,-1.998],[101.721,-2.025],[101.787,-2.109],[101.789,-2.139],[101.837,-2.182],[101.812,-2.178],[101.775,-2.205],[101.743,-2.29],[101.696,-2.346],[101.639,-2.351],[101.617,-2.332],[101.598,-2.337],[101.595,-2.361],[101.55,-2.352],[101.562,-2.461],[101.543,-2.565],[101.557,-2.571],[101.575,-2.544],[101.621,-2.547],[101.669,-2.53],[101.775,-2.65],[101.815,-2.673],[101.815,-2.691],[101.863,-2.725],[101.912,-2.739],[101.974,-2.724]]]}},{"type":"Feature","properties":{"n":"Muaro Jambi"},"geometry":{"type":"Polygon","coordinates":[[[103.515,-2.131],[103.504,-2.11],[103.517,-2.104],[103.521,-2.068],[103.552,-2.048],[103.56,-2.0],[103.517,-1.966],[103.519,-1.909],[103.607,-1.849],[103.791,-1.817],[104.085,-1.734],[104.154,-1.725],[104.162,-1.77],[104.296,-1.734],[104.347,-1.739],[104.358,-1.643],[104.312,-1.607],[104.297,-1.571],[104.254,-1.549],[104.073,-1.303],[103.585,-1.383],[103.583,-1.337],[103.56,-1.331],[103.552,-1.307],[103.457,-1.319],[103.393,-1.266],[103.346,-1.266],[103.347,-1.229],[103.261,-1.231],[103.262,-1.333],[103.247,-1.361],[103.232,-1.343],[103.205,-1.355],[103.217,-1.378],[103.258,-1.409],[103.258,-1.356],[103.304,-1.352],[103.339,-1.372],[103.354,-1.443],[103.384,-1.481],[103.432,-1.467],[103.469,-1.474],[103.452,-1.49],[103.466,-1.529],[103.448,-1.568],[103.456,-1.588],[103.418,-1.608],[103.414,-1.632],[103.386,-1.641],[103.416,-1.65],[103.396,-1.758],[103.43,-1.81],[103.4,-1.826],[103.396,-1.869],[103.315,-1.868],[103.314,-1.965],[103.335,-1.965],[103.333,-2.002],[103.37,-2.002],[103.375,-2.056],[103.447,-2.062],[103.448,-2.178],[103.5,-2.178],[103.561,-2.139],[103.515,-2.131]],[[103.549,-1.609],[103.55,-1.565],[103.566,-1.574],[103.603,-1.547],[103.649,-1.55],[103.655,-1.608],[103.681,-1.617],[103.654,-1.656],[103.608,-1.66],[103.631,-1.676],[103.621,-1.695],[103.576,-1.664],[103.559,-1.68],[103.526,-1.676],[103.549,-1.609]]]}},{"type":"Feature","properties":{"n":"Sarolangun"},"geometry":{"type":"Polygon","coordinates":[[[102.269,-2.617],[102.33,-2.656],[102.387,-2.647],[102.406,-2.689],[102.468,-2.704],[102.505,-2.696],[102.519,-2.676],[102.594,-2.679],[102.641,-2.611],[102.667,-2.61],[102.715,-2.571],[102.728,-2.586],[102.788,-2.535],[102.79,-2.509],[102.875,-2.41],[102.872,-2.385],[102.848,-2.384],[102.84,-2.359],[102.841,-2.338],[102.877,-2.305],[102.993,-2.341],[103.034,-2.339],[103.033,-2.321],[103.055,-2.312],[103.143,-2.361],[103.213,-2.317],[103.206,-2.277],[103.18,-2.25],[103.179,-2.208],[103.189,-2.16],[103.222,-2.142],[103.22,-2.116],[103.201,-2.061],[103.16,-2.009],[103.161,-1.981],[103.195,-1.938],[103.123,-1.958],[103.051,-1.937],[102.979,-1.943],[102.946,-1.983],[102.858,-2.009],[102.811,-1.993],[102.815,-1.949],[102.712,-1.96],[102.6,-1.911],[102.517,-1.916],[102.459,-1.897],[102.488,-2.011],[102.578,-2.1],[102.615,-2.102],[102.631,-2.148],[102.575,-2.202],[102.461,-2.196],[102.424,-2.247],[102.404,-2.314],[102.352,-2.379],[102.301,-2.386],[102.292,-2.351],[102.222,-2.397],[102.123,-2.416],[102.156,-2.509],[102.094,-2.565],[102.104,-2.602],[102.064,-2.622],[102.088,-2.69],[102.073,-2.765],[102.092,-2.771],[102.126,-2.729],[102.235,-2.691],[102.246,-2.643],[102.269,-2.617]]]}},{"type":"Feature","properties":{"n":"Sungai Penuh"},"geometry":{"type":"Polygon","coordinates":[[[101.265,-2.102],[101.282,-2.25],[101.37,-2.191],[101.368,-2.175],[101.408,-2.171],[101.409,-2.118],[101.457,-2.089],[101.427,-2.026],[101.272,-2.033],[101.241,-2.065],[101.265,-2.102]]]}},{"type":"Feature","properties":{"n":"Tanjab Barat"},"geometry":{"type":"Polygon","coordinates":[[[103.22,-1.344],[103.239,-1.363],[103.262,-1.333],[103.261,-1.231],[103.402,-1.228],[103.436,-1.195],[103.441,-1.069],[103.476,-1.028],[103.535,-0.993],[103.566,-0.942],[103.574,-0.875],[103.55,-0.856],[103.55,-0.814],[103.488,-0.797],[103.487,-0.764],[103.463,-0.736],[103.456,-0.733],[103.447,-0.734],[103.444,-0.738],[103.442,-0.74],[103.461,-0.736],[103.485,-0.768],[103.37,-0.796],[103.122,-0.747],[103.016,-0.753],[102.935,-0.858],[102.783,-0.998],[102.779,-1.029],[102.758,-1.024],[102.733,-1.071],[102.687,-1.077],[102.65,-1.113],[102.646,-1.136],[102.7,-1.241],[102.757,-1.271],[102.78,-1.308],[102.813,-1.423],[102.824,-1.396],[102.893,-1.37],[102.961,-1.42],[103.042,-1.452],[103.052,-1.416],[103.071,-1.404],[103.06,-1.388],[103.118,-1.4],[103.148,-1.368],[103.169,-1.386],[103.22,-1.344]]]}},{"type":"Feature","properties":{"n":"Tanjab Timur"},"geometry":{"type":"MultiPolygon","coordinates":[[[[104.408,-0.863],[104.404,-0.861],[104.404,-0.863],[104.408,-0.863]]],[[[104.406,-1.127],[104.391,-1.066],[104.36,-1.018],[104.334,-1.048],[104.28,-1.043],[104.268,-1.062],[104.28,-1.043],[104.25,-1.033],[104.135,-1.051],[104.031,-1.002],[103.908,-0.982],[103.844,-1.008],[103.849,-1.029],[103.843,-1.009],[103.809,-1.014],[103.802,-0.994],[103.75,-0.992],[103.748,-1.01],[103.753,-1.016],[103.754,-1.02],[103.752,-1.022],[103.748,-1.024],[103.745,-1.022],[103.741,-1.016],[103.734,-1.028],[103.729,-1.029],[103.741,-1.015],[103.753,-1.018],[103.748,-1.011],[103.747,-1.007],[103.75,-0.985],[103.729,-0.96],[103.674,-0.951],[103.588,-0.873],[103.568,-0.882],[103.549,-0.978],[103.441,-1.069],[103.436,-1.195],[103.402,-1.228],[103.347,-1.229],[103.346,-1.266],[103.393,-1.266],[103.457,-1.319],[103.552,-1.307],[103.56,-1.331],[103.583,-1.337],[103.585,-1.383],[104.073,-1.303],[104.171,-1.446],[104.254,-1.549],[104.297,-1.571],[104.321,-1.617],[104.358,-1.643],[104.408,-1.625],[104.453,-1.633],[104.497,-1.673],[104.47,-1.627],[104.44,-1.516],[104.458,-1.426],[104.456,-1.333],[104.393,-1.217],[104.406,-1.127]]]]}},{"type":"Feature","properties":{"n":"Tebo"},"geometry":{"type":"Polygon","coordinates":[[[102.226,-1.477],[102.305,-1.463],[102.323,-1.503],[102.309,-1.559],[102.319,-1.572],[102.48,-1.57],[102.489,-1.646],[102.519,-1.639],[102.53,-1.658],[102.508,-1.695],[102.497,-1.687],[102.514,-1.715],[102.46,-1.8],[102.47,-1.86],[102.459,-1.897],[102.51,-1.912],[102.521,-1.857],[102.585,-1.882],[102.662,-1.816],[102.696,-1.724],[102.714,-1.718],[102.707,-1.704],[102.742,-1.692],[102.782,-1.633],[102.805,-1.579],[102.825,-1.453],[102.78,-1.308],[102.757,-1.271],[102.7,-1.241],[102.646,-1.138],[102.65,-1.119],[102.623,-1.098],[102.46,-1.077],[102.417,-1.03],[102.354,-1.026],[102.349,-0.99],[102.278,-0.927],[102.192,-0.955],[102.153,-0.909],[102.12,-0.922],[102.006,-0.883],[101.959,-0.91],[101.928,-0.905],[101.907,-0.951],[101.822,-0.996],[101.837,-1.11],[101.852,-1.099],[101.868,-1.111],[101.879,-1.094],[101.893,-1.103],[101.885,-1.113],[101.887,-1.138],[101.891,-1.122],[101.915,-1.14],[101.943,-1.13],[101.939,-1.145],[101.966,-1.138],[101.972,-1.155],[101.945,-1.197],[101.953,-1.215],[101.972,-1.215],[101.962,-1.252],[101.905,-1.259],[101.874,-1.319],[101.902,-1.354],[102.077,-1.395],[102.153,-1.46],[102.187,-1.45],[102.226,-1.477]]]}}]};
+let zmap,zlay,zsel='Kota Jambi';
+const gaya=n=>({color:'#0f5c46',weight:n===zsel?3:1.5,fillColor:n===zsel?'#e9b44c':'#1baf7a',fillOpacity:n===zsel?.55:.2});
+const bidang=n=>zlay.getLayers().find(l=>l.feature.properties.n===n);
+const semua=()=>zmap.fitBounds(zlay.getBounds(),{padding:[10,10]});
+function zpick(n,focus){zsel=n;const r=by(n);
+ if(zmap){zlay.eachLayer(l=>l.setStyle(gaya(l.feature.properties.n)));if(focus)zmap.fitBounds(bidang(n).getBounds(),{maxZoom:11})}
+ $('#zinfo').innerHTML=figure(r,700)+`<h3 style="margin-top:12px">${n}</h3><p class="sub">Ibu kota: ${r.capital}<br>${fmt(r.pop)} jiwa · ${fmt(r.area)} km²</p><button class="cta" data-reg="${n}" style="margin-top:10px">Lihat profil lengkap</button>`}
+function initMap(){
+ if(!window.L){$('#zmap').innerHTML='<p class="sub" style="padding:16px">Peta gagal dimuat. Sambungkan internet lalu muat ulang halaman.</p>';return}
+ zmap=L.map('zmap',{worldCopyJump:true,minZoom:2});
+ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Peta latar &copy; Esri'}).addTo(zmap);
+ zlay=L.geoJSON(GEO,{style:f=>gaya(f.properties.n),onEachFeature:(f,l)=>{l.bindTooltip(f.properties.n,{sticky:true});l.on('click',()=>zpick(f.properties.n))}}).addTo(zmap);
+ semua()}
+$('#zplaces').innerHTML=[['Gunung Kerinci','Kerinci'],['Candi Muaro Jambi','Muaro Jambi'],['Sungai Merangin','Merangin'],['Gentala Arasy','Kota Jambi'],['Kuala Tungkal','Tanjab Barat']].map(([a,n])=>`<button data-p="${n}">${a}</button>`).join('');
+$('#zplaces').onclick=e=>{const n=e.target.dataset.p;if(n)zpick(n,true)};
+$('#zreset').onclick=()=>zmap&&semua();
+
+/* penduduk */
+function garis(t,v,d){const W=narrow()?340:1000,H=280,mx=Math.max(...v)*1.12,X=y=>30+(y-t[0])/(t.at(-1)-t[0])*(W-60),Y=n=>240-n/mx*215;
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik garis jumlah penduduk"><line x1="0" x2="${W}" y1="240" y2="240" stroke="var(--line)"/><polyline points="${t.map((y,i)=>X(y)+','+Y(v[i])).join(' ')}" fill="none" stroke="var(--a)" stroke-width="3"/>`+t.map((y,i)=>{const tampil=!narrow()||t.length<5||[1971,1990,2010,2025].includes(y);return `<g data-tip="${y}: ${fmt(v[i],d)}"><circle cx="${X(y)}" cy="${Y(v[i])}" r="6" fill="var(--a)" stroke="var(--card)" stroke-width="2"/></g>`+(tampil?`<text class="val" text-anchor="middle" x="${X(y)}" y="${Y(v[i])-12}">${fmt(v[i],d)}</text><text text-anchor="middle" x="${X(y)}" y="262">${y}</text>`:'')}).join('')+'</svg>'}
+$('#popProv').innerHTML=garis([1971,1980,1990,1995,2000,2005,2010,2015,2020,2025],[1006084,1445994,2020568,2369959,2407166,2635968,3092265,3397164,3548228,3768490].map(n=>n/1e6),2);
+const LAMA={'Kerinci':[229495,250259],'Merangin':[333206,354052],'Sarolangun':[246245,290047],'Batang Hari':[241334,301700],'Muaro Jambi':[342952,402017],'Tanjab Timur':[205272,229813],'Tanjab Barat':[278741,317498],'Tebo':[297735,337669],'Bungo':[303135,362363],'Kota Jambi':[531857,606200],'Sungai Penuh':[82293,96610]};
+$('#popReg').innerHTML=R.map(r=>`<option>${r.name}</option>`).join('');
+const popDaerah=()=>{const n=$('#popReg').value;$('#popLine').innerHTML=garis([2010,2020,2025],[...LAMA[n],by(n).pop].map(x=>x/1000),1)};
+$('#popReg').onchange=popDaerah;popDaerah();
+
+/* lambang provinsi: coba beberapa nama berkas, huruf J bila gagal */
+(function coba(l){if(!l.length)return;const g=new Image();g.alt='Lambang Provinsi Jambi';g.onload=()=>{const i=$('#lambang');i.textContent='';i.style.background='none';i.append(g)};g.onerror=()=>coba(l.slice(1));g.src=url(l[0],120)})(['Coat of arms of Jambi.svg','Coat of arms of Jambi.png','Jambi coa.png','Lambang Provinsi Jambi.svg']);
+
+/* diagram sebar */
+$('#sx').innerHTML=opts;$('#sy').innerHTML=opts;$('#sx').value='ipm';$('#sy').value='miskin';
+function scatter(){const a=$('#sx').value,b=$('#sy').value,W=narrow()?360:1000,H=narrow()?380:460,
+ sc=(k,p0,p1)=>{const v=R.map(r=>r[k]),mn=Math.min(...v),mx=Math.max(...v),pad=(mx-mn)*.1;return n=>p0+(n-mn+pad)/(mx-mn+2*pad)*(p1-p0)},X=sc(a,50,W-30),Y=sc(b,H-45,15);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Diagram sebar ${M[a][0]} dan ${M[b][0]}"><line x1="50" x2="${W-10}" y1="${H-45}" y2="${H-45}" stroke="var(--line)"/><line x1="50" x2="50" y1="10" y2="${H-45}" stroke="var(--line)"/>`;
+ const mx=median(R.map(r=>r[a])),my=median(R.map(r=>r[b]));
+ s+=`<line x1="${X(mx)}" x2="${X(mx)}" y1="10" y2="${H-45}" stroke="var(--muted)" stroke-dasharray="4 5" opacity=".5"/><line y1="${Y(my)}" y2="${Y(my)}" x1="50" x2="${W-10}" stroke="var(--muted)" stroke-dasharray="4 5" opacity=".5"/>`;
+ [a,b].forEach((k,n)=>{const v=R.map(r=>r[k]),lo=Math.min(...v),hi=Math.max(...v);[lo,hi].forEach(t=>s+=n?`<text x="44" y="${Y(t)+4}" text-anchor="end">${fmt(t,M[k][1])}</text>`:`<text x="${X(t)}" y="${H-28}" text-anchor="middle">${fmt(t,M[k][1])}</text>`)});
+ s+=`<text class="val" x="${W/2}" y="${H-6}" text-anchor="middle">${M[a][0]} →</text><text class="val" x="56" y="14">↑ ${M[b][0]}</text>`;
+ const placed=[];
+ R.forEach(r=>{const x=X(r[a]),y=Y(r[b]),rad=(narrow()?4:6)+Math.sqrt(r.pop/R[0].pop)*(narrow()?9:18);
+  s+=`<g class="hit" data-reg="${r.name}" data-tip="${r.name}\n${M[a][0]}: ${show(r,a)}\n${M[b][0]}: ${show(r,b)}"><circle class="mark" cx="${x}" cy="${y}" r="${rad}" fill="var(--a)" fill-opacity=".65" stroke="var(--card)" stroke-width="2"/></g>`;
+  if(!narrow()){let ly=y-rad-4;const w=r.name.length*7;while(placed.some(p=>Math.abs(p.x-x)<(p.w+w)/2&&Math.abs(p.y-ly)<13))ly-=13;placed.push({x,y:ly,w});s+=`<text class="val" x="${x}" y="${ly}" text-anchor="middle" style="pointer-events:none">${r.name}</text>`}});
+ $('#scatter').innerHTML=s+'</svg>'+(narrow()?'<p class="src">Ketuk gelembung untuk melihat nama daerah.</p>':'')}
+$('#sx').onchange=$('#sy').onchange=scatter;
+/* di layar sentuh: ketukan menampilkan nama, bukan pindah halaman */
+$('#scatter').addEventListener('click',e=>{if(narrow())e.stopPropagation()});
+
+/* bandingkan */
+const ko=R.map(r=>`<option>${r.name}</option>`).join('');$('#ka').innerHTML=ko;$('#kb').innerHTML=ko;$('#kb').value='Kerinci';
+function versus(){const [a,b]=['#ka','#kb'].map(i=>by($(i).value)),keys=Object.keys(M),W=360,
+ P=(i,f)=>{const t=-Math.PI/2+i*2*Math.PI/keys.length;return [180+92*f*Math.cos(t),165+92*f*Math.sin(t)]};
+ let s=`<svg viewBox="0 0 ${W} 320" style="max-width:520px;margin:auto" role="img" aria-label="Grafik jaring ${a.name} dan ${b.name}">`;
+ [.25,.5,.75,1].forEach(f=>s+=`<polygon points="${keys.map((_,i)=>P(i,f)).join(' ')}" fill="none" stroke="var(--line)"/>`);
+ keys.forEach((k,i)=>{const [x,y]=P(i,1.3);s+=`<text x="${x}" y="${y+4}" text-anchor="middle">${M[k][0].replace('Jumlah penduduk','Penduduk')}</text>`});
+ [[a,'var(--a)'],[b,'var(--b)']].forEach(([r,c])=>{const q=keys.map((k,i)=>P(i,r[k]/Math.max(...R.map(z=>z[k]))));s+=`<polygon points="${q.join(' ')}" fill="${c}" fill-opacity=".18" stroke="${c}" stroke-width="2.5"/>`+q.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="5" fill="${c}" data-tip="${r.name}\n${M[keys[i]][0]}: ${show(r,keys[i])}"/>`).join('')});
+ $('#radar').innerHTML=s+'</svg>';
+ $('#cmp').innerHTML=`<table><thead><tr><th>Ukuran</th><th><span class="dot"></span>${a.name}</th><th><span class="dot b"></span>${b.name}</th></tr></thead><tbody>${keys.map(k=>`<tr><td>${M[k][0]}</td><td>${show(a,k)}</td><td>${show(b,k)}</td></tr>`).join('')}</tbody></table>`;
+ $('#vs').innerHTML=figure(a,700)+figure(b,700)}
+$('#ka').onchange=$('#kb').onchange=versus;
+$('#swap').onclick=()=>{[$('#ka').value,$('#kb').value]=[$('#kb').value,$('#ka').value];versus()};
+scatter();versus();select(R[0].name);go('ringkasan');initMap();zpick('Kota Jambi');
+</script>
+</body>
+</html>
